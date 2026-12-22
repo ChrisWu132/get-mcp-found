@@ -1,7 +1,7 @@
 {
   "name": "get-mcp-found",
   "displayName": "Get MCP Found",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Tests whether AI agents find and pick your MCP server or agent tool, then helps fix its name, descriptions, listings and web pages.",
   "author": {
     "name": "Anvol, Inc.",
