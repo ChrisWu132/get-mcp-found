@@ -19,7 +19,7 @@ What we learned from about 60 runs in December 2026 (small sample, so test your 
 Ask for the server URL if you do not have it. Then run:
 
 ```bash
-node scripts/check.mjs https://example.com/mcp --privacy https://example.com/privacy --icon https://example.com/icon.png
+npx get-mcp-found check https://example.com/mcp --privacy https://example.com/privacy --icon https://example.com/icon.png
 ```
 
 It reads the live tools and checks them against the published rules of the Claude and ChatGPT directories. Fix what fails before anything else: a rejected listing costs days.
@@ -37,7 +37,7 @@ Write 2 or 3 prompts the way a real user would type them. Describe the job, neve
 ```
 
 ```bash
-node scripts/trial.mjs trial.json --without
+npx get-mcp-found trial trial.json --without
 ```
 
 This spends the user's Claude and Codex allowance: one run per prompt per agent. Say how many runs you will start and get a yes first.
@@ -53,7 +53,7 @@ Read what it prints: did they search, with which words, and whom did they choose
 ## 3. See the shelf, then choose words
 
 ```bash
-node scripts/shelf.mjs --me io.github.you/your-server 3d-model gltf furniture
+npx get-mcp-found shelf --me io.github.you/your-server 3d-model gltf furniture
 ```
 
 The official MCP registry matches the search text against server **names only**. A server called `acme/kit` cannot be found by what it does. So:
@@ -98,7 +98,7 @@ New pages take days or weeks to be indexed, so repeat the searches in the two-we
 Run the same prompts with the server connected:
 
 ```bash
-node scripts/trial.mjs trial.json --with
+npx get-mcp-found trial trial.json --with
 ```
 
 Compare steps, whether the tool was called, and whether its result made it into the answer. A tool that is called and then ignored has a trust problem: read the last message to see why. Use the public URL, not localhost, or agents will rightly refuse to recommend it.

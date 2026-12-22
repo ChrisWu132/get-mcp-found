@@ -31,6 +31,6 @@
     "node": ">=20"
   },
   "scripts": {
-    "version": "node -e \"const f=require('fs');for(const p of process.argv.slice(1)){const s=JSON.parse(f.readFileSync(p));s.version=process.env.npm_package_version;f.writeFileSync(p,JSON.stringify(s,null,2)+'\\n')}\" .claude-plugin/plugin.json && git add .claude-plugin/plugin.json"
+    "version": "node sync-plugin.mjs && git add plugins"
   }
 }

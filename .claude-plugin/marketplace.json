@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "get-mcp-found",
-      "source": "./",
+      "source": "./plugins/get-mcp-found",
       "description": "Tests whether AI agents find and pick your MCP server or agent tool, then helps fix its name, descriptions, listings and web pages."
     }
   ],
