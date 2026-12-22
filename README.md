@@ -25,10 +25,10 @@ It does not sign in for you, tick policy statements for you, or submit anything 
 ## Without an agent
 
 ```bash
-npx github:ChrisWu132/get-mcp-found check https://example.com/mcp
-npx github:ChrisWu132/get-mcp-found shelf 3d-model furniture
-npx github:ChrisWu132/get-mcp-found trial trial.json --without
-npx github:ChrisWu132/get-mcp-found report
+npx get-mcp-found check https://example.com/mcp
+npx get-mcp-found shelf 3d-model furniture
+npx get-mcp-found trial trial.json --without
+npx get-mcp-found report
 ```
 
 `trial.json` is explained in [SKILL.md](skills/get-mcp-found/SKILL.md). To check every push, in GitHub Actions:
