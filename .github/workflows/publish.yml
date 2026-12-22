@@ -1,0 +1,19 @@
+name: Publish to npm
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # lets npm trust this workflow; no token is stored
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: node cli.mjs --help
+      - run: npm publish
