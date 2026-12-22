@@ -1,0 +1,39 @@
+# get-mcp-found
+
+A skill for Claude Code, Codex and other agents that gets your MCP server found and picked by AI agents.
+
+Most launch guides start with "submit it to these directories". This one starts a step earlier: **do agents even go looking for a tool like yours, and what do they type?** It gives a real job to Claude Code and Codex, writes down what they search and whom they choose, rewrites your name and descriptions from that, prepares every listing, then runs the same job again.
+
+## Install
+
+```bash
+npx skills add ChrisWu132/get-mcp-found
+```
+
+Then say: *"Nobody finds my MCP server. Here is the URL."*
+
+## What you get
+
+- **`trial.mjs`**: what agents search and pick for a job, with and without your server. Runs with your mail, files, browser and other connectors switched off.
+- **`check.mjs`**: your live tools against the published rules of the Claude and ChatGPT directories.
+- **`shelf.mjs`**: who already sits on the official registry for a word.
+- **Directory notes**: each route, its limits, and what only you can do, marked as read from the source or only reported.
+
+It does not sign in for you, tick policy statements for you, or submit anything you have not approved.
+
+## What we saw with our own servers
+
+Two agents, one run each, December 2026. Small numbers; run your own.
+
+| Job | Without our server | With it |
+|---|---|---|
+| Real 3D models for a three.js room | 35 and 29 steps | 11 and 16 steps |
+| Sound effects for a short video | 29 and 20 steps | 1 and 18 steps, and one agent still chose a rival |
+
+The registry matches names only, so `real-3d-models` is found for "3d-model" and a clever brand name is not.
+
+## Needs
+
+Node 20 or newer. `trial.mjs` also needs the Claude Code or Codex command line, and uses your own allowance: one run per prompt per agent.
+
+Made by Anvol, Inc. MIT license.
