@@ -1,6 +1,6 @@
 {
   "name": "get-mcp-found",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Get your MCP server found and picked by AI agents: test what agents search and choose, check directory rules, see who else is listed.",
   "type": "module",
   "license": "MIT",
