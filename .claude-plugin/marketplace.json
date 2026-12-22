@@ -1,0 +1,15 @@
+{
+  "name": "anvol-get-mcp-found",
+  "owner": {
+    "name": "Anvol, Inc.",
+    "url": "https://anvol.dev"
+  },
+  "plugins": [
+    {
+      "name": "get-mcp-found",
+      "source": "./",
+      "description": "Tests whether AI agents find and pick your MCP server or agent tool, then helps fix its name, descriptions, listings and web pages."
+    }
+  ],
+  "description": "Tests whether AI agents find and pick your MCP server or agent tool, then helps fix its name, descriptions, listings and web pages."
+}

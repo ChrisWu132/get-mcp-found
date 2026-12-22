@@ -10,6 +10,12 @@ Most launch guides start with "submit it to these directories". This one starts 
 npx skills add ChrisWu132/get-mcp-found
 ```
 
+Or as a Claude Code plugin:
+
+```
+/plugin install get-mcp-found --marketplace ChrisWu132/get-mcp-found
+```
+
 Then say: *"Nobody finds my MCP server. Here is the URL."*
 
 ## What you get

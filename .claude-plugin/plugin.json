@@ -1,0 +1,21 @@
+{
+  "name": "get-mcp-found",
+  "displayName": "Get MCP Found",
+  "version": "0.1.3",
+  "description": "Tests whether AI agents find and pick your MCP server or agent tool, then helps fix its name, descriptions, listings and web pages.",
+  "author": {
+    "name": "Anvol, Inc.",
+    "url": "https://anvol.dev"
+  },
+  "homepage": "https://github.com/ChrisWu132/get-mcp-found",
+  "repository": "https://github.com/ChrisWu132/get-mcp-found",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "discovery",
+    "directory",
+    "aeo",
+    "listing"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}
