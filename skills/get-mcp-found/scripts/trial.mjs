@@ -4,6 +4,7 @@
 // usage: node trial.mjs trial.json --without | --with   [--agents claude,codex]
 // Each prompt costs one run per agent from the user's own allowance.
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -20,8 +21,8 @@ if (withTool && !/^https:\/\//.test(cfg.url || "")) { console.error("--with need
 const name = (cfg.name || "tool").replace(/[^a-zA-Z0-9_-]/g, "-");
 
 // The test must not touch the user's mail, files, browser or other connectors,
-// so both agents run without them: web search only, no writing.
-const CODEX_OFF = ["apps", "plugins", "remote_plugin", "browser_use", "browser_use_external", "computer_use", "in_app_browser", "in_app_local_automation"].flatMap((f) => ["--disable", f]);
+// so both agents run without them: web search only, no shell.
+const CODEX_OFF = ["apps", "plugins", "remote_plugin", "browser_use", "browser_use_external", "computer_use", "in_app_browser", "in_app_local_automation", "shell_tool", "unified_exec"].flatMap((f) => ["--disable", f]);
 const command = {
   claude: (p) => ["claude", ["-p", p, "--setting-sources", "", "--strict-mcp-config", ...(withTool ? ["--mcp-config", JSON.stringify({ mcpServers: { [name]: { type: "http", url: cfg.url } } })] : []),
     "--no-session-persistence", "--output-format", "stream-json", "--verbose", "--tools", "WebSearch,WebFetch", "--allowedTools", `WebSearch,WebFetch${withTool ? `,mcp__${name}` : ""}`]],
@@ -57,7 +58,7 @@ function run(agent, prompt, n) {
         }
       }
       const result = { agent, n, prompt, code, steps, answer, ...(code && { error: err.slice(-300) }) };
-      writeFileSync(join(out, `${agent}-${n}.json`), JSON.stringify(result, null, 1));
+      writeFileSync(join(out, `${agent}-${createHash("sha256").update(prompt).digest("hex").slice(0, 10)}.json`), JSON.stringify(result, null, 1));
       done(result);
     });
   });

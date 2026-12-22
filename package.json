@@ -1,0 +1,33 @@
+{
+  "name": "get-mcp-found",
+  "version": "0.1.0",
+  "description": "Get your MCP server found and picked by AI agents: test what agents search and choose, check directory rules, see who else is listed.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Anvol, Inc.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChrisWu132/get-mcp-found.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp server",
+    "agent skill",
+    "discovery",
+    "listing",
+    "directory",
+    "claude",
+    "chatgpt",
+    "codex"
+  ],
+  "bin": {
+    "get-mcp-found": "cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

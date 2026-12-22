@@ -17,9 +17,28 @@ Then say: *"Nobody finds my MCP server. Here is the URL."*
 - **`trial.mjs`**: what agents search and pick for a job, with and without your server. Runs with your mail, files, browser and other connectors switched off.
 - **`check.mjs`**: your live tools against the published rules of the Claude and ChatGPT directories.
 - **`shelf.mjs`**: who already sits on the official registry for a word.
+- **`report.mjs`**: a table of the results you can share.
 - **Directory notes**: each route, its limits, and what only you can do, marked as read from the source or only reported.
 
 It does not sign in for you, tick policy statements for you, or submit anything you have not approved.
+
+## Without an agent
+
+```bash
+npx get-mcp-found check https://example.com/mcp
+npx get-mcp-found shelf 3d-model furniture
+npx get-mcp-found trial trial.json --without
+npx get-mcp-found report
+```
+
+`trial.json` is explained in [SKILL.md](skills/get-mcp-found/SKILL.md). To check every push, in GitHub Actions:
+
+```yaml
+- uses: ChrisWu132/get-mcp-found@v0.1.0
+  with:
+    url: https://example.com/mcp
+    privacy: https://example.com/privacy
+```
 
 ## What we saw with our own servers
 

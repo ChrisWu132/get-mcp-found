@@ -1,0 +1,17 @@
+name: Check an MCP server listing
+description: Checks a live MCP server against the published rules of the Claude and ChatGPT directories.
+branding: { icon: search, color: green }
+inputs:
+  url: { description: Address of the MCP server, required: true }
+  privacy: { description: Address of the privacy page, required: false, default: "" }
+  icon: { description: Address of the icon, required: false, default: "" }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env: { MCP_URL: "${{ inputs.url }}", PRIVACY: "${{ inputs.privacy }}", ICON: "${{ inputs.icon }}", HERE: "${{ github.action_path }}" }
+      run: |
+        args=("$MCP_URL")
+        [ -n "$PRIVACY" ] && args+=(--privacy "$PRIVACY")
+        [ -n "$ICON" ] && args+=(--icon "$ICON")
+        node "$HERE/cli.mjs" check "${args[@]}"

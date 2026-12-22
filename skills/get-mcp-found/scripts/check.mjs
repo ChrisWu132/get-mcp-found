@@ -25,16 +25,23 @@ async function rpc(method, params, id = 1) {
   if (!id) return null;
   const line = t.trimStart().startsWith("{") ? t : (t.match(/^data: ?(\{.*)$/m) || [])[1];
   if (!line) throw new Error(`no JSON-RPC answer (HTTP ${r.status})`);
-  return JSON.parse(line).result;
+  const m = JSON.parse(line);
+  if (m.error) throw new Error(`${method} failed: ${m.error.message || m.error.code}`);
+  if (!m.result) throw new Error(`${method} gave no result`);
+  return m.result;
 }
 
 if (!url.startsWith("https://")) fail("The address is not https", "Both directories need a public https address.");
-let tools = [];
+const tools = [];
 try {
   const init = await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "get-mcp-found", version: "0.1.0" } });
   ok(`Answers as "${init?.serverInfo?.title || init?.serverInfo?.name}"`);
   await rpc("notifications/initialized", {}, 0).catch(() => {});
-  tools = (await rpc("tools/list", {}, 2))?.tools || [];
+  for (let cursor, page = 0; page < 50; page++) {
+    const r = await rpc("tools/list", cursor ? { cursor } : {}, page + 2);
+    tools.push(...(r.tools || [])); cursor = r.nextCursor;
+    if (!cursor) break;
+  }
 } catch (e) { fail(`Could not read the server: ${e.message}`, "Fix this first."); process.exit(1); }
 if (!tools.length) fail("No tools listed", "Agents see nothing to use.");
 
