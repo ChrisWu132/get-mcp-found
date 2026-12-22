@@ -1,6 +1,6 @@
 ---
 name: get-mcp-found
-description: Get an MCP server, connector or agent tool found and picked by AI agents, then listed on every directory that matters. Tests with real Claude Code and Codex runs whether agents go looking for this kind of tool, which words they search and what they pick instead; rewrites the name and descriptions from that evidence; prepares each directory listing; then tests again. Use it whenever someone wants to publish, list, launch, promote or name an MCP server, says nobody uses or finds their MCP, asks where to submit it, or wants Claude or ChatGPT to suggest it, even if they only say "launch my MCP".
+description: Get an MCP server, connector or agent tool found and picked by AI agents, then listed on every directory that matters. Tests with real Claude Code and Codex runs whether agents go looking for this kind of tool, which words they search and what they pick instead; rewrites the name and descriptions from that evidence; prepares each directory listing and the web pages agents land on; then tests again. Use it whenever someone wants to publish, list, launch, promote or name an MCP server, says nobody uses or finds their MCP, asks where to submit it, asks about AEO for a tool, or wants Claude or ChatGPT to suggest it, even if they only say "launch my MCP".
 ---
 
 # Get an MCP server found by agents
@@ -78,7 +78,22 @@ Write one `listing.md` with every field filled in, so the user can check it once
 - For portals, fill in the form if you have a browser and the user agrees. Leave sign-in, identity checks, policy statements and the final submit to the user. Those are their promises, not yours.
 - Never submit somewhere the user has not named or approved. Listings are public and some names can never be changed.
 
-## 5. Test again
+## 5. Be findable by plain web search
+
+In our runs, agents that looked mostly used web search, so a listing is not enough.
+
+1. Run the searches the agents typed in step 2. Note which pages come up and whether the user's does.
+2. Check that the site is indexed in Google Search Console and Bing Webmaster Tools. A page that is not indexed cannot be found.
+3. Let search crawlers in: check robots.txt and the bot rules of the CDN.
+4. Put the content in plain HTML, the install command included. A page that draws it with JavaScript may be read as empty.
+5. Write one page per real question, in the words agents searched. Answer first, then the command, then numbers you measured. Show who wrote it and when.
+6. Make the README, registry entry, listings and site say the same thing.
+7. Do not publish near-copies of one page, invent mentions, or change a date without changing the content.
+8. Do not count on llms.txt or special markup: Google says its AI features need neither (https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+
+New pages take days or weeks to be indexed, so repeat the searches in the two-week check below.
+
+## 6. Test again
 
 Run the same prompts with the server connected:
 

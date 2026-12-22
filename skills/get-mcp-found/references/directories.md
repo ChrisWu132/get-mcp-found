@@ -35,11 +35,11 @@ Rules change without notice. Open the linked page before submitting. "Official" 
 | Glama | Connector page appears from the registry; claim it with `/.well-known/glama.json` | Reported |
 | awesome-remote-mcp-servers | Pull request. For hosted servers with nothing to install. Reported: needs a healthy Glama connector page | https://github.com/punkpeye/awesome-remote-mcp-servers |
 | awesome-mcp-servers | Pull request. Only for servers people install; must link back to the Glama listing | Official: its CONTRIBUTING.md |
-| Smithery | Web form at smithery.ai/new | Reported |
-| PulseMCP | Copies the registry | Reported |
+| Smithery | Closed to new servers since 2026-10-31 | Official: smithery.ai/future |
+| PulseMCP | Not taking submissions (notice of 2026-09-03); copies the registry when it reopens | Official: pulsemcp.com/submit |
 | mcpservers.org | Web form at mcpservers.org/submit | Page is live, fields not checked |
 | Cursor | cursor.com/marketplace/publish, needs an open repo with a plugin file | Reported |
-| mcp.so | Reported as $39 per server. Ask the user before paying anything | Reported |
+| mcp.so | $69 or $99. Ask the user before paying anything | Official: mcp.so/submit |
 
 ## Existing tools for this step
 

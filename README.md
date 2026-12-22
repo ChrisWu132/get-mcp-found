@@ -18,6 +18,7 @@ Then say: *"Nobody finds my MCP server. Here is the URL."*
 - **`check.mjs`**: your live tools against the published rules of the Claude and ChatGPT directories.
 - **`shelf.mjs`**: who already sits on the official registry for a word.
 - **`report.mjs`**: a table of the results you can share.
+- **Web search steps**: what to fix on your own site, because agents mostly find tools by plain web search.
 - **Directory notes**: each route, its limits, and what only you can do, marked as read from the source or only reported.
 
 It does not sign in for you, tick policy statements for you, or submit anything you have not approved.
