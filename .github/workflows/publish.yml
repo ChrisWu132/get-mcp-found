@@ -16,4 +16,5 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
       - run: node cli.mjs --help
+      - run: node --test test.mjs
       - run: npm publish

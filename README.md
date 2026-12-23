@@ -22,6 +22,7 @@ Then say: *"Nobody finds my MCP server. Here is the URL."*
 
 - **`trial.mjs`**: what agents search and pick for a job, with and without your server. Runs with your mail, files, browser and other connectors switched off.
 - **`check.mjs`**: your live tools against the published rules of the Claude and ChatGPT directories.
+- **`result.mjs`**: calls one of your tools and checks that what it returns can be used in Claude chats, Claude Code and Codex. Run on our own servers, it found two tools whose links were blocked in Claude chats.
 - **`shelf.mjs`**: who already sits on the official registry for a word.
 - **`report.mjs`**: a table of the results you can share.
 - **Web search steps**: what to fix on your own site, because agents mostly find tools by plain web search.
@@ -33,6 +34,7 @@ It does not sign in for you, tick policy statements for you, or submit anything 
 
 ```bash
 npx get-mcp-found check https://example.com/mcp
+npx get-mcp-found result https://example.com/mcp my_tool '{"query":"sofa"}'
 npx get-mcp-found shelf 3d-model furniture
 npx get-mcp-found trial trial.json --without
 npx get-mcp-found report
