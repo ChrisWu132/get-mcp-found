@@ -24,6 +24,14 @@ npx get-mcp-found check https://example.com/mcp --privacy https://example.com/pr
 
 It reads the live tools and checks them against the published rules of the Claude and ChatGPT directories. Fix what fails before anything else: a rejected listing costs days.
 
+Then check that a successful call gives the user something that works. Pick one read-only tool and arguments a real user would cause:
+
+```bash
+npx get-mcp-found result https://example.com/mcp get_3d_models '{"items":["sofa"]}'
+```
+
+It calls the tool once, opens the files it returns and says which app would block them. Claude chats and artifacts block files from other sites, so a tool that only returns links can look fine in the logs and still leave the user with nothing. This is where we lost our own first users' sound. For a tool that changes something, ask the user before adding `--yes`.
+
 ## 2. Test whether agents look for it
 
 Write 2 or 3 prompts the way a real user would type them. Describe the job, never the tool or the word "MCP". Include one where the user is unhappy with the home-made result, because that is when agents go looking.
@@ -102,6 +110,8 @@ npx get-mcp-found trial trial.json --with
 ```
 
 Compare steps, whether the tool was called, and whether its result made it into the answer. A tool that is called and then ignored has a trust problem: read the last message to see why. Use the public URL, not localhost, or agents will rightly refuse to recommend it.
+
+Then do one whole job in every app the user's customers use and open the finished thing: play the sound, click the game, look at the picture. "Called successfully" is not "it worked".
 
 Two weeks after listing, run `--without` again and look at the server's own logs for strangers. That is the only proof that being listed worked.
 
