@@ -55,13 +55,14 @@ else if (open.length) ok(`${open.length} of ${files.length} file links tried, al
 // Ways that work where other sites are blocked.
 const inline = blocks.some((b) => ["image", "audio", "resource"].includes(b.type)) || /data:[a-z]+\/[\w.+-]+;base64,/i.test(text);
 const github = /git clone [^\n]*https:\/\/github\.com\//.test(text), packages = /\b(npm (i|install|pack)|npx|pip install|uvx?)\s/.test(text);
-const route = inline ? "the data is in the answer" : github ? "it can be cloned from GitHub" : packages ? "it installs from npm or PyPI" : "";
+const oneLine = urls.some((u) => /^https:\/\/(unpkg\.com|cdn\.jsdelivr\.net\/npm)\/.+\.m?js$/i.test(u));
+const route = inline ? "the data is in the answer" : oneLine ? "a script from npm brings the files in" : github ? "it can be cloned from GitHub" : packages ? "it installs from npm or PyPI" : "";
 
 console.log("\nCan the result be used in");
 if (!files.length) ok("every app: it returns no files, so links are only for reading");
 else {
   if (route) ok(`Claude chats and artifacts: file links are blocked there, but ${route}`);
-  else fail("Claude chats and artifacts: the file links are blocked", "Also return a way in: the data itself, a public GitHub repository to clone, or an npm package. Say in the answer when to use it.");
+  else fail("Claude chats and artifacts: the file links are blocked", "Also return a way in: the data itself, a public GitHub repository to clone, or an npm package (one that a script tag can load works without any tools). Say in the answer when to use it.");
   ok("Claude Code: it downloads with the user's permission");
   look("Codex: commands have no network by default", "Name each file and say what it is, so the user can approve the download.");
 }
