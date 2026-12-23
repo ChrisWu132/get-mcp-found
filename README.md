@@ -1,6 +1,6 @@
 # get-mcp-found
 
-A skill for Claude Code, Codex and other agents that gets your MCP server found and picked by AI agents.
+A skill for Claude Code, Codex and other agents that gets your MCP server found and picked by AI agents. We call this work [agent call optimization](https://anvolworks.com/agent-call-optimization): your tool is found, picked, called, and the result works.
 
 Most launch guides start with "submit it to these directories". This one starts a step earlier: **do agents even go looking for a tool like yours, and what do they type?** It gives a real job to Claude Code and Codex, writes down what they search and whom they choose, rewrites your name and descriptions from that, prepares every listing, then runs the same job again.
 
