@@ -30,6 +30,10 @@ Then say: *"Nobody finds my MCP server. Here is the URL."*
 
 It does not sign in for you, tick policy statements for you, or submit anything you have not approved.
 
+## Online
+
+[anvolworks.com/agent-check](https://anvolworks.com/agent-check) reads your server and shows how it does at each step, with the most urgent problem in full. Agents can use the same check as an MCP server: `https://anvolworks.com/agent-check/mcp`. The $29 report adds new text for your tools, a test of what they return and a daily check for 30 days. We also run the real jobs for you, or make the changes.
+
 ## Without an agent
 
 ```bash

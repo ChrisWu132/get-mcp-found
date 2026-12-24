@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 
 let called = 0;
-const answers = { links: "https://example.com/a.mp3", clone: "https://example.com/a.mp3 or git clone https://github.com/a/b", script: 'https://example.com/a.mp3 or <script src="https://cdn.jsdelivr.net/npm/a@1/a.js"></script>', words: "just words" };
+const answers = { links: "https://cdn.jsdelivr.net/npm/game-sound-effects@0.2.3/package.json", clone: "https://cdn.jsdelivr.net/npm/game-sound-effects@0.2.3/package.json or git clone https://github.com/a/b", script: 'https://cdn.jsdelivr.net/npm/game-sound-effects@0.2.3/package.json or <script src="https://cdn.jsdelivr.net/npm/a@1/a.js"></script>', words: "just words" };
 const server = createServer(async (req, res) => {
   let body = ""; for await (const c of req) body += c;
   const { id, method, params } = JSON.parse(body); if (id === undefined) return res.writeHead(202).end();
@@ -23,10 +23,10 @@ test("a tool that may change something is not called without --yes", async () =>
   assert.match(await run("write"), /not marked read-only/); assert.equal(called, 0);
   assert.match(await run("write", "{}", "--yes"), /answered/); assert.equal(called, 1);
 });
-test("plain file links fail for Claude chats, a GitHub route, an npm script or plain words pass", async () => {
-  assert.match(await run("links"), /FAIL {2}Claude chats/);
-  assert.match(await run("clone"), /ok {4}Claude chats/);
-  assert.match(await run("script"), /ok {4}Claude chats/);
-  assert.match(await run("words"), /every app/);
+test("plain file links fail for Claude chats, a GitHub route or plain words pass, an npm script is to be tried", async () => {
+  assert.match(await run("links"), /FAIL {2}.*(files do not open|offers no other way)/);
+  assert.match(await run("clone"), /ok {4}.*clone the files from GitHub/);
+  assert.match(await run("script"), /LOOK {2}.*npm or PyPI package/);
+  assert.match(await run("words"), /no file links/);
 });
 test.after(() => server.close());
