@@ -1,5 +1,5 @@
-name: Check an MCP server listing
-description: Checks a live MCP server against the published rules of the Claude and ChatGPT directories.
+name: MCP server check for Claude and ChatGPT
+description: Fails the build when a live MCP server breaks the published rules of the Claude and ChatGPT directories.
 branding: { icon: search, color: green }
 inputs:
   url: { description: Address of the MCP server, required: true }

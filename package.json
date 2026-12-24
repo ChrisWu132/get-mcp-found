@@ -1,7 +1,7 @@
 {
   "name": "get-mcp-found",
   "version": "0.3.0",
-  "description": "Get your MCP server found and picked by AI agents: test what agents search and choose, check directory rules, see who else is listed.",
+  "description": "Find out why AI agents don't find, pick or use your MCP server. Test tool descriptions and results, check Claude and ChatGPT directory rules, run real Claude Code and Codex trials.",
   "type": "module",
   "license": "MIT",
   "author": "Anvol, Inc.",
@@ -11,14 +11,22 @@
   },
   "keywords": [
     "mcp",
-    "mcp server",
-    "agent skill",
-    "discovery",
-    "listing",
-    "directory",
-    "claude",
-    "chatgpt",
-    "codex"
+    "mcp-server",
+    "model-context-protocol",
+    "mcp-test",
+    "mcp-testing",
+    "mcp-check",
+    "mcp-validator",
+    "mcp-lint",
+    "mcp-devtools",
+    "tool-descriptions",
+    "claude-connector",
+    "chatgpt-app",
+    "claude-code",
+    "codex",
+    "agent-skill",
+    "agent-call-optimization",
+    "aeo"
   ],
   "bin": {
     "get-mcp-found": "cli.mjs"
@@ -31,6 +39,6 @@
     "node": ">=20"
   },
   "scripts": {
-    "version": "node sync-plugin.mjs && git add plugins"
+    "version": "node sync-plugin.mjs && git add plugins server.json README.md"
   }
 }

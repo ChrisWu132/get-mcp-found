@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ChrisWu132/mcp-check-agent-discovery",
+  "title": "MCP Server Check",
+  "description": "Check why AI agents don't find, pick or use your MCP server. Tests tools and directory rules.",
+  "version": "0.3.1",
+  "websiteUrl": "https://anvolworks.com/agent-check",
+  "remotes": [{ "type": "streamable-http", "url": "https://anvolworks.com/agent-check/mcp" }],
+  "icons": [{ "src": "https://raw.githubusercontent.com/ChrisWu132/get-mcp-found/main/plugins/get-mcp-found/.claude-plugin/icon.png", "mimeType": "image/png", "sizes": ["512x512"] }]
+}

@@ -1,10 +1,20 @@
 # get-mcp-found
 
-A skill for Claude Code, Codex and other agents that gets your MCP server found and picked by AI agents. We call this work [agent call optimization](https://anvolworks.com/agent-call-optimization): your tool is found, picked, called, and the result works.
+**Your MCP server is live, and AI agents never use it. This shows you why, and what to change.**
 
-Most launch guides start with "submit it to these directories". This one starts a step earlier: **do agents even go looking for a tool like yours, and what do they type?** It gives a real job to Claude Code and Codex, writes down what they search and whom they choose, rewrites your name and descriptions from that, prepares every listing, then runs the same job again.
+An agent has to find your server, pick it over the others, call it, and get back something that works. get-mcp-found tests each step with real Claude Code and Codex runs, and checks your tools against the published rules of the Claude and ChatGPT directories. We call this work [agent call optimization](https://anvolworks.com/agent-call-optimization).
 
-## Install
+Check a server now, with nothing to install except Node 20:
+
+```bash
+npx get-mcp-found check https://example.com/mcp
+```
+
+Prefer a browser? [Check it online](https://anvolworks.com/agent-check): free first look, no sign-up. Your agent can do the same through `https://anvolworks.com/agent-check/mcp`.
+
+## Install as a skill
+
+The skill does the whole job with your agent: it runs the tests, rewrites your names and descriptions from what agents really searched, and prepares each directory listing.
 
 ```bash
 npx skills add ChrisWu132/get-mcp-found
@@ -32,7 +42,13 @@ It does not sign in for you, tick policy statements for you, or submit anything 
 
 ## Online
 
-[anvolworks.com/agent-check](https://anvolworks.com/agent-check) reads your server and shows how it does at each step, with the most urgent problem in full. Agents can use the same check as an MCP server: `https://anvolworks.com/agent-check/mcp`. The $29 report adds new text for your tools, a test of what they return and a daily check for 30 days. We also run the real jobs for you, or make the changes.
+[anvolworks.com/agent-check](https://anvolworks.com/agent-check) reads your server and shows how it does at each step, with the most urgent problem in full. To give your agent the same check:
+
+```bash
+claude mcp add --transport http mcp-server-check https://anvolworks.com/agent-check/mcp
+```
+
+The $29 report adds new text for your tools, a test of what they return and a daily check for 30 days. We also run the real jobs for you, or make the changes.
 
 ## Without an agent
 
@@ -44,7 +60,11 @@ npx get-mcp-found trial trial.json --without
 npx get-mcp-found report
 ```
 
-`trial.json` is explained in [SKILL.md](skills/get-mcp-found/SKILL.md). To check every push, in GitHub Actions:
+`trial.json` is explained in [SKILL.md](skills/get-mcp-found/SKILL.md).
+
+## Check every push in GitHub Actions
+
+The build fails when your live server breaks a directory rule:
 
 ```yaml
 - uses: ChrisWu132/get-mcp-found@v0.1.0
