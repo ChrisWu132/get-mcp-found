@@ -1,6 +1,6 @@
 {
   "name": "get-mcp-found",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Find out why AI agents don't find, pick or use your MCP server. Test tool descriptions and results, check Claude and ChatGPT directory rules, run real Claude Code and Codex trials.",
   "type": "module",
   "license": "MIT",
