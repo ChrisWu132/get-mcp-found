@@ -3,7 +3,7 @@
   "name": "io.github.ChrisWu132/mcp-check-agent-discovery",
   "title": "MCP Server Check",
   "description": "Check why AI agents don't find, pick or use your MCP server. Tests tools and directory rules.",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "websiteUrl": "https://anvolworks.com/agent-check",
   "remotes": [
     {

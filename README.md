@@ -67,7 +67,7 @@ npx get-mcp-found report
 The build fails when your live server breaks a directory rule:
 
 ```yaml
-- uses: ChrisWu132/get-mcp-found@v0.3.1
+- uses: ChrisWu132/get-mcp-found@v0.4.0
   with:
     url: https://example.com/mcp
     privacy: https://example.com/privacy
