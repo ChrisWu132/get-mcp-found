@@ -67,9 +67,10 @@ npx get-mcp-found shelf --me io.github.you/your-server 3d-model gltf furniture
 The official MCP registry matches the search text against server **names only**. A server called `acme/kit` cannot be found by what it does. So:
 
 - **Name**: the job in the words agents searched, such as `real-3d-models`. Pick words that are searched and not crowded.
+- **Server instructions** (`instructions` in the initialize answer): what the server covers, when to use it, what it can do, in the first 512 characters. Claude Code shows agents only this and the tool names at first; Codex searches it too.
 - **First sentence of each tool description**: what comes back, for whom, in user words. List the concrete things ("furniture, plants, lamps"), because agents match on them.
 - **When to use it**: one plain sentence naming the situation, such as "when boxes and cylinders look cheap". Do not order the model around, compare with other products or mention prices. Directories reject that.
-- **Inputs**: let one call do the whole job. Describe every field with an example.
+- **Inputs**: let one call do the whole job. Describe every field with an example, name it after what goes in, and keep the fields at the top level instead of inside one object.
 - **Results**: return the finished thing, the licence, and a plain "missing" list. Agents pass honest gaps on to the user and keep using the tool; an invented match loses them.
 
 Only claim what is true. If something is generated, say so.

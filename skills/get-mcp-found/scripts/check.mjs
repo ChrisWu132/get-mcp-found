@@ -22,7 +22,7 @@ if (!url.startsWith("https://")) fail("The address is not https", "Both director
 try {
   const init = await start();
   ok(`Answers as "${init?.serverInfo?.title || init?.serverInfo?.name}"`);
-  bad += print(rules(await listTools(rpc)));
+  bad += print(rules(await listTools(rpc), init?.instructions ?? ""));
 } catch (e) { fail(`Could not read the server: ${e.message}`, "Fix this first."); process.exit(1); }
 
 const reach = async (label, u, test) => {
